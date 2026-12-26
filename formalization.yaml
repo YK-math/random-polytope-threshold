@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A counterexample to a sharp threshold conjecture for random convex hulls"
+  description: >-
+    Let P_N be the convex hull of N independent random points that are uniformly distributed on the
+    symmetric convex body of all x in R^n with sum |x_i| + (sum x_i^2)/n <= n. The formalization
+    proves that the expected missing measure 1 - E mu(P_N) is of order N^(-2/(n+1)), with constants
+    that do not depend on n and N. It follows that this family has no sharp threshold around any
+    sequence. In particular, the conjecture of Brazitikos and Chasapis that every family of
+    log-concave probability measures has a sharp threshold around the mean of the Cramer transform
+    is false. The mean and the variance of the Cramer transform of these measures are shown to be of
+    order n and n^2.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.PR, math.MG, math.FA]
+  msc2020: [60D05, 52A22, 52A23, 60F10]
+
+sources:
+  - title: "Sharp estimates for the Cramer transform of log-concave measures and geometric applications"
+    authors:
+      - "Silouanos Brazitikos"
+      - "Giorgos Chasapis"
+    id: "arXiv:2405.07253"
+    type: paper
+    location: "https://arxiv.org/abs/2405.07253"
+    relationship: independently-proves
+    note: >-
+      Conjecture 1 of the paper is disproved by RandPoly.sharp_threshold_conjecture_false. The
+      definition of a sharp threshold follows Definition 2.1 of the paper, in a weaker form. The
+      proof is not in the paper; an unpublished, unrefereed manuscript of the maintainer contains it.
+    author_endorsement: not-contacted
+  - title: "Threshold for the expected measure of random polytopes"
+    authors:
+      - "Silouanos Brazitikos"
+      - "Apostolos Giannopoulos"
+      - "Minas Pafis"
+    id: "arXiv:2208.04177"
+    type: paper
+    location: "https://arxiv.org/abs/2208.04177"
+    relationship: independently-proves
+    note: >-
+      The paper introduces the quotient of the variance and the squared mean of the Cramer transform
+      and asks for estimates of its largest value. RandPoly.cramer_moments shows that this quotient
+      is bounded from below for the family considered here. No theorem of the paper is formalized.
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The order of the expected missing measure for uniform distributions on the given convex bodies,
+    the absence of a sharp threshold around any sequence, the negation of the conjecture, and the
+    order of the mean and the variance of the Cramer transform. Not formalized: the results of the
+    manuscript on a second family with continuous densities, on moments of the Cramer transform of
+    general log-concave measures, and on the equivalence of the sharp threshold with the criterion
+    in terms of the variance.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated statement, informal proof and informal note"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Checks of the argument and the literature; the Lean development; preparation of the
+        Challenge, Solution, and metadata files
+  notes: >-
+    The proofs, the Lean code, and this documentation were produced primarily by AI systems at
+    the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    In the definition of a sharp threshold the sequence delta_n may depend on epsilon, and the
+    sequence T_n is an arbitrary real sequence. Both changes make the negative results stronger. The
+    conjecture is negated under the additional hypothesis that all measures are symmetric, which also
+    makes the result stronger. The Cramer transform takes values in the extended real numbers, and
+    its mean is the integral of its real part, where infinite values are replaced by zero; for the
+    family considered here it is finite almost everywhere and square integrable. The negation of the
+    conjecture does not rest on this convention, because it already follows from
+    RandPoly.body_symmetric_convex and RandPoly.not_hasSharpThreshold. Log-concave measures are
+    defined by a log-concave density with respect to Lebesgue measure, so they are full-dimensional.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system read the informal argument and compared it with the formal statements. No human
+    expert has reviewed the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: RandPoly
+  statements:
+    - source: "The sets are symmetric convex bodies and the measures are log-concave (elementary)"
+      lean: RandPoly.body_symmetric_convex
+      module: Solution
+      status: proved
+    - source: "Order of the expected missing measure"
+      lean: RandPoly.expected_missing_volume
+      module: Solution
+      status: proved
+    - source: "No sharp threshold around any sequence"
+      lean: RandPoly.not_hasSharpThreshold
+      module: Solution
+      status: proved
+    - source: "Negation of Conjecture 1 of Brazitikos and Chasapis"
+      lean: RandPoly.sharp_threshold_conjecture_false
+      module: Solution
+      status: proved
+    - source: "Order of the mean and the variance of the Cramer transform"
+      lean: RandPoly.cramer_moments
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RandPoly.body_symmetric_convex",
+    "RandPoly.expected_missing_volume",
+    "RandPoly.not_hasSharpThreshold",
+    "RandPoly.sharp_threshold_conjecture_false",
+    "RandPoly.cramer_moments"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
